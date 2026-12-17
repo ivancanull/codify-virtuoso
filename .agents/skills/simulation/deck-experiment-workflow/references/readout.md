@@ -22,40 +22,21 @@ codify deck read <run id> --output <task>/curated/<name>_readout.json \
 
 The output file must not exist; a readout is evidence of what was read.
 
-## Contract values (consuming project)
+## Project measurements
 
-A case manifest has the coordinate-manifest shape, so the project's
-extraction and parser layers read a deck case exactly as they read an
-optimizer coordinate: materialize the contract's inline specs once under
-`<run>/inputs/specs`, run or reuse each declared extraction under
-`<case>/extractions/<name>/` with its own manifest, then parse the values. A
-consuming project typically exposes this as one call, for example
-`deck_values.run_values(contract, run_root, cli_path=...)` with the contract
-loaded from its `metrics.json` and parser module.
+The project defines the measurement, stimulus, normalization, sampling
+window and acceptance criteria. Record these alongside the source run and
+the analysis code used to compute the result.
 
-Rules the readout follows:
-
-- **Partial cases.** When a declared test is missing or failed, the values
-  whose extraction needs it are `None` and the case lists the test under
-  `missing`. Nothing is filled from another run.
-- **Retained specs.** A run keeps the specs it was first read with; reading it
-  with a different contract is refused. Use a new run or a copy for a
-  different contract.
-- **Guards.** The contract's frequency-grid guards apply. An experiment that
-  changes the SP grid on purpose reads with guards off and says so.
-- **HB longest valid prefix.** A power sweep that stopped converging leaves a
-  gap or a last point that is not antiphase. Read the longest prefix
-  contiguous from step 0 that the reader accepts (link the first N sweep files
-  into a temporary folder with `deck_readout.prefix_links`, reduce the spec's
-  point count to N, retry on the reader's rejection of a later step). Report
-  the last converged drive and the compression reached; a swing at a
-  compression point beyond the prefix is a lower bound, printed with `>`.
-- **Per-run sweep step.** A figure or table over a power sweep uses that run's
-  own start and step from its analysis statement, never a step assumed from
-  another run.
-- **`pivrel` first-point artifact.** With `pivrel=1e-3` an S-parameter sweep
-  can carry an artifact at its first point that moves with the sweep start.
-  Tie-break a stability verdict with a second run at `pivrel=0.1` or a
-  different start before reporting it; keep the testbench value in the record.
-- **Op-point identity.** Compare operating points by instance name at the same
-  corner and temperature, and say which stage was read.
+- Match operating points by instance and operating condition. For sweep
+  comparisons, use the actual grid of each run.
+- Report missing or failed tests explicitly. Use a fresh output path when
+  re-reading a run with a different measurement definition.
+- For an incomplete sweep, `deck_readout.sweep_points` lists the available
+  points. `deck_readout.prefix_links` can expose a contiguous prefix from
+  index zero in a new directory for a compatible reader. Verify the samples
+  before using them and report the coverage. A file inventory alone cannot
+  establish convergence or a metric outside that range.
+- If an observation depends on a numerical setting, record the setting and
+  label the uncertainty. A controlled comparison can assess sensitivity
+  when additional runs are authorized.

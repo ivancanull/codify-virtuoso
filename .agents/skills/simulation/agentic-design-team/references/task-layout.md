@@ -1,12 +1,13 @@
 # Task layout and identities
 
-One task folder per search. The consuming project chooses where task folders
-live; inside, the layout is fixed so any agent can find the round state.
+This example uses synthetic values and project-defined JSON files.
+Adapt the names and storage layout to the project's existing tools.
+The deck runner accepts the generated cases file directly.
 
 ```
 <task>/
   README.md            goal, hard limits, team, round protocol, results by stage
-  design_space.json    the user-approved envelope (agents never edit it)
+  design_space.json    agreed design space and constraints
   agents/
     common.md          binding rules, hard limits, frozen variables, priors
     arbiter.md strategist.md proposer.md judge.md ...   one mission prompt per role
@@ -35,9 +36,9 @@ live; inside, the layout is fixed so any agent can find the round state.
 }
 ```
 
-Values are rounded to `resolution`; a gene with `default` is optional in a
-proposal (the deck value is used). Frozen variables are listed with the
-reason so nobody proposes them.
+In this example, the project converter rounds to `resolution` and uses
+the default deck value for an omitted optional variable. Record the resolved
+values and keep frozen variables unchanged.
 
 ## proposals.json
 
@@ -52,11 +53,11 @@ reason so nobody proposes them.
 
 ## Identities
 
-- Design ids `rNN_<letter><n>`, unique for the task; never reused.
+- Give each design a unique ID, for example `rNN_<letter><n>`.
 - Run ids per round and test tier, e.g. `<task-slug>-rNN-default` and
-  `<task-slug>-rNNhb-default`; a repeated run gets a new id (`rNNb`) and a
+  `<task-slug>-rNNhb-default`. A repeated run gets a new id (`rNNb`) and a
   reason in `log.md`.
-- The ledger is rebuilt from the round results; a changed readout re-reads
+- The ledger is rebuilt from the round results. A changed readout re-reads
   old rounds without simulation and says so in `log.md`.
 - A finalist taken to OA gets its OA identity and the saved-versus-deck
   check recorded next to its ledger id.

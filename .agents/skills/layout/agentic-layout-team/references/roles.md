@@ -1,70 +1,38 @@
 # Roles
 
-Each role is one agent with a short mission prompt in the task's `agents/`
-folder, read after `agents/common.md`. Outputs are short: tables over prose,
-numbers with units, every claim citing a commit, run id or plot. Reuse the same
-agents across rounds.
+Use the project's existing records or the [example task layout](task-layout.md).
+Link each decision to a commit, saved result or run ID.
 
-## Analyst (steps 1 and 5)
+## Analyst
 
-The central role. Owns reading and interpreting raw data; follows
-[analysis](analysis.md).
+Use the [analysis guidance](analysis.md) to establish the gap to target,
+check the parent data and propose a cause. Identify which measurement would
+distinguish competing explanations. After evaluation, compare the candidate
+with the parent and report whether the observations support the prediction.
 
-Step 1 writes `rounds/rNN/diagnosis.md` (<= 30 lines): the gap to each hard
-target at the parent commit; validity status of the parent's data; the
-attributed block with the substitution evidence (which block replaced by what,
-the resulting change); what remains unexplained and the deciding test.
+## Strategist
 
-Step 5 writes `rounds/rNN/result.md` (<= 30 lines): validity checks; child vs
-parent for every hard target and for the changed block's local response;
-prediction vs measurement; whether the attribution held.
+Select changes within the agreed geometry and interface constraints.
+Identify the affected block, expected effect, required checks and evaluation
+cost. Flag any decision outside the current scope.
 
-May run deck-level substitution and what-if simulations on its own, each in a
-new raw folder with its manifest. Never edits OA, layout data or the envelope.
+## Proposer
 
-## Strategist (step 2)
+Prepare the vdraw edits and review the resulting diff. Check connectivity,
+geometry and any project-specific invariants. Record failures and unresolved
+questions. A chain evaluation requires a committed layout. Commit only when
+authorized.
 
-Turns the diagnosis into one physical change: which block, which geometry
-(placement, route, generator parameter), the predicted effect on the local
-block and on the stage targets, and the measurement that decides it. Says when
-the attributed block has no physical lever left inside the envelope, and
-writes an envelope request instead.
+## Coordinator
 
-Writes `rounds/rNN/plan.md` (<= 20 lines).
+Coordinate access to the OA target. Confirm the intended library, cell,
+view and commit before any authorized build. Record build, signoff and any
+requested extraction results separately. Stop dependent stages on failure
+and preserve the run evidence.
 
-## Proposer (step 3)
+## Judge
 
-Executes the plan in the vdraw data exactly. Runs the cheap tier: vdraw
-connectivity and structure checks, generator self-checks, the symmetry check,
-and all adopted lesson checks. No EMX here: an EMX solve is slow and belongs
-to the coordinator, only when the plan asks for it. Commits only after the cheap tier passes; a failed cheap tier
-goes back to the strategist with the failing check.
-
-Writes the commit (`rNN: <change>`) and `rounds/rNN/proposal.md` (<= 15
-lines): what changed and the cheap-tier results.
-
-## Coordinator (step 4 and the session)
-
-The only OA writer. Runs the Bridge preflight, rebuilds the committed layout,
-then DRC/LVS through the fixed chain. Adds the EMX stage only when the
-strategist's deciding measurement is an EM response (or the user asks); a
-round that EMX would not decide skips it. PEX and the stitched stage
-simulation follow when built. Stops on any identity, extraction or signoff failure and hands it to the
-analyst as data, not as a result. Briefs every agent, keeps `ledger.md` and
-`log.md`, takes envelope requests to the user, reports each round with the
-plots.
-
-## Judge (step 6)
-
-Independent of the analyst. Checks: the commit built is the commit proposed;
-signoff and extraction complete; numerical validity; the attribution evidence
-actually isolates the block; the conclusion follows from the numbers. Gives
-accept (the commit becomes the next parent), revise (same parent, stated
-reason) or hold (needs the user).
-
-Any failure found after the cheap tier is written to `lessons.md` as trigger,
-symptom, cause (or "not established"), and a proposed check with where it runs.
-The check is adopted only when it fails on the commit that had the defect and
-passes on the fix.
-
-Writes `rounds/rNN/verdict.md` (<= 20 lines).
+Review the proposal independently. Verify the commit and layout hash,
+requested stage results, measurement validity and support for the proposed
+cause. Record an acceptance, a revision request or an unresolved decision.
+Suggest a repeatable check for defects that can be detected earlier.

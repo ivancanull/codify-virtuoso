@@ -51,15 +51,16 @@ readable record. A case is `completed` only when all its tests are.
 
 ## Workers and timeouts
 
-Each job is one Spectre process. Sixteen workers suit a DC + SP matrix (a few
-minutes per job); HB at a slow corner can run for an hour or more and needs
-`--timeout` sized for it. A slow-corner HB sweep that stops converging at high
-drive is normal: use a finer step on a shorter sweep for that corner (edit the
-analysis statement) and read the longest valid prefix (see readout).
+Each job starts one Spectre process. Choose `--workers` according to the
+available licenses, memory and CPU budget. Set `--timeout` per job using
+the expected analysis time. Inspect logs and sample coverage for incomplete
+runs before drawing conclusions.
 
 ## Python API
 
 ```python
+from pathlib import Path
+
 from codify_virtuoso.cadence.deck_edit import apply_edits
 from codify_virtuoso.cadence.deck_runner import run_cases, runtime_from_config
 from codify_virtuoso.config import load_project_config
@@ -69,8 +70,9 @@ runtime = runtime_from_config(config)          # after the Bridge env file is lo
 cases = {name: {"edits": edits, "parameters": resolved, "decks": {test: apply_edits(source[test], edits) for test in tests}}}
 manifest = run_cases(run_root=config.raw_run_root / run_id, source=identity, cases=cases, runtime=runtime,
                      required_raw_files={"dc_op": ["dcOp.dc"], "sp_4port": ["sp.sp"]},
-                     workers=16, timeout_s=7200, replace=False, processing_code=Path(__file__))
+                     workers=workers, timeout_s=timeout_s, replace=False, processing_code=Path(__file__))
 ```
 
-Use the API when the cases are computed (a search, a grid from a formula);
-use the CLI when they are declared.
+The example assumes the caller supplies the case definitions, source
+identity, run ID and resource limits. Use the API for computed cases or
+the CLI for a declared cases file.

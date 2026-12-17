@@ -8,8 +8,8 @@
 - `public/` contains shareable workflow guidance, empty templates, and offline
   fixtures. It must not contain real Bridge env files, site paths, credentials,
   OA, PDK content, or raw runs.
-- A new design or reconstruction project belongs directly at
-  `~/projects/<library>/`. Its project root may own PDK-specific
+- A new design or reconstruction project belongs in a separate workspace
+  chosen by the user. Its project root may own PDK-specific
   configuration, inputs, manifests, functional cases, catalogs, captures, and
   compact evidence when those work products are explicitly needed.
 - `config/project.toml` (written by `codify workspace init`) is a design
@@ -18,6 +18,15 @@
 - `private/` is ignored local state for real Bridge env files, credentials,
   and transient output. It is user-created only when needed; never add its
   contents to Git.
+- Use synthetic inputs for public tests, including mocks and examples. Keep
+  tests tied to real PDKs, design names, measurements, paths and workflow
+  history in the local design project. Review the files selected for publication.
+- Document reusable tool behavior. Keep personal habits and design-specific
+  heuristics out of mandatory steps. Planning and inspecting saved results
+  should work without another simulation.
+- Keep previews free of run output. Bound temporary data, avoid copying raw
+  result trees per case and clean up only scratch files owned by the current
+  invocation. Preserve active runs, failed runs and user evidence.
 
 ## Research-first scope
 

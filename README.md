@@ -163,9 +163,9 @@ retired documents, GUI state, or a previous run.
 - `private/` is ignored local state for real Bridge environment files and
   transient output.
 
-Create each design or reconstruction project directly at
-`~/projects/<library>/`. That project owns its PDK-specific configuration,
-manifests, catalogs, captures, functional cases, and compact evidence.
+Create each design or reconstruction project in a separate local workspace.
+Keep PDK-dependent tests, private designs, captures and simulation artifacts
+there. Use synthetic inputs in the public test suite.
 
 ## Verify
 

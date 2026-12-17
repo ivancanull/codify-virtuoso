@@ -25,7 +25,7 @@ def _manifest() -> dict[str, object]:
     }
     return {
         "schema_version": "0.2", "manifest_level": "schematic", "library": "fixture_lib",
-        "cell": "fixture_x8", "view": "schematic", "variables": [],
+        "cell": "fixture_array", "view": "schematic", "variables": [],
         "nets": {
             "GND": {}, "VB1": {}, "VB2": {}, "IN_L": {}, "IN_R": {}, "OUT_L": {}, "OUT_R": {},
             "IN_MID<1:7>": {}, "OUT_MID<1:7>": {},

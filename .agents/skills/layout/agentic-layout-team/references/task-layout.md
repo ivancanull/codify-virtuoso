@@ -1,14 +1,14 @@
 # Task layout and identities
 
-The design lives in the consuming project's `designs/<CELL>/` as vdraw data
-(`circuit.json`, `layout.json`, generator parameters), tracked in git. The
-task folder holds only the envelope, the agents and the round notes - no
-scripts.
+This example organizes project notes separately from the tracked vdraw
+data. The project can use its existing layout and task records. The example
+`envelope.json` describes the constraints for the team. It is not an input
+to `codify layout chain`.
 
 ```
 <task>/
   README.md          goal, hard targets, current parent commit, results by round
-  envelope.json      user-approved envelope (agents never edit it)
+  envelope.json      agreed constraints and interfaces
   agents/
     common.md        binding rules, hard targets, frozen items, adopted checks
     analyst.md strategist.md proposer.md judge.md
@@ -28,10 +28,10 @@ scripts.
   "cell": "<CELL>",
   "reference": {"deck": "<path>", "sha256": "<hash>"},
   "hard_targets": {"<metric>": ">= <value>", "<cost>": "<= <value>"},
-  "frozen": {"circuit_values": "<frozen deck id>", "topology": "<schematic view>", "temperature_C": 27},
+  "frozen": {"circuit_values": "<frozen deck id>", "topology": "<schematic view>"},
   "movable": ["placement", "routing", "generator:<block>.width", "generator:<block>.turns"],
   "fixed_interfaces": {"pins": "...", "line_pitch_um": "...",
-                       "symmetry": {"axis": "x=0", "exceptions": ["N line taps"]}}
+                       "symmetry": {"axis": "x=0", "exceptions": []}}
 }
 ```
 
@@ -47,9 +47,7 @@ scripts.
 
 ## Identities
 
-- A round is identified by `rNN` and its commit. The accepted commit is the
-  next round's parent; the README names the current parent.
-- Raw folders are referenced by run id and path; their `manifest.json` names
-  the commit. A rerun gets a new id with the reason in `log.md`.
-- Fixed signoff/extraction folders may be replaced; the manifest hash then
-  marks older references stale.
+- Keep each candidate's commit and parent commit alongside the comparison.
+- Link the chain record and any separate tool manifests by path and run ID.
+- Preserve earlier evidence. Recheck referenced hashes before reusing output
+  from a path that may have changed.

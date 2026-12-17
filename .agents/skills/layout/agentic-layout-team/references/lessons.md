@@ -1,14 +1,15 @@
-# Seed lessons
+# Candidate checks for layout review
 
-From an earlier gain-stage layout co-design task, before this skill existed. Each is a candidate check; none is
-adopted until it is replayed on its defect commit.
+Select checks that apply to the project and its declared interfaces.
 
-| # | What happened | Candidate check |
+| Question | Offline evidence | Follow-up when needed |
 | --- | --- | --- |
-| S1 | Parent ground contacts bypassed a PEX module's declared ground plane; a stack moved straight to GND could short a signal layer. | Before integration: every physical cut of a module against the parent's shapes, per net. |
-| S2 | Simulator completion and scalar metrics hid a numerical defect (an SP result asymmetric between P and N and well below HB). | Validity gate: P/N symmetry and SP vs HB before any attribution. |
-| S3 | A clean canvas was not buildable: same-layer different-net overlap was the only check, PCell footprints were matched by size ignoring flags, ring contacts fell back to the PDK default; Calibre found many DRC errors. | Every PCell carries all parameters its footprint was captured with; device spacing to neighbours checked in vdraw. |
-| S4 | Fixing one rule created another (tiles moved into a new gap broke same-net M1 spacing; landings broke M2 spacing to VCC). | Keep-outs computed from the actual neighbour edge plus the rule, re-checked after every move. |
-| S5 | A GND pin placement cost a large share of the tail current; found by DC simulation, then located by short tests. | Pin layer and side vs partner (interface rules); substitution test pattern for any DC loss. |
-| S6 | Views were deleted or rebuilt in place without history; a derived extraction view silently outlived the layout it came from. | Version = git commit; manifest hash marks stale derived data. |
-| S7 | The loop stopped: decisions stayed in chat, the status table went stale. | A round closes only with verdict.md; README parent commit updated by the coordinator. |
+| Does the candidate preserve its interfaces? | Compare transformed pin locations, layers, nets and keep-outs with the parent. | Verify the assembled hierarchy after integration. |
+| Are device footprints comparable? | Match the PCell master, parameters and orientation to the footprint source. | Refresh the inventory if the required variant is missing. |
+| Did routing affect a neighboring net? | Check changed shapes, vias and adjacent conductors against declared constraints. | Use the project's signoff flow to establish DRC and LVS status. |
+| Is the extraction current? | Compare the layout identity and hash with the extraction record. | Obtain matching evidence before interpreting the response. |
+| Is the reported difference meaningful? | Verify matching excitation, reference planes, loading, grids and readout definitions. | Test a controlled substitution if the cause remains unclear. |
+
+For a repeatable defect, preserve a minimal failing case and a valid control.
+Document the expected diagnostic and the command that checks it. Keep real
+project data in the consuming workspace.
