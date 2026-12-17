@@ -52,10 +52,16 @@ def verify_bridge_connection(
             f"Bridge profile mismatch: expected {expected_profile!r}, got {profile!r} from {source}"
         )
 
-    client = client_factory(profile)
+    from . import dialogs
+
+    # A stalled request now names the dialog that blocks the CIW (read-only).
+    client = dialogs.watch(client_factory(profile))
     probe = client.execute_skill(probe_skill, timeout=5)
     if getattr(probe, "errors", None) or str(getattr(probe, "output", "")).strip().strip('"') != probe_expected_output:
-        raise RuntimeError("Virtuoso Bridge probe did not return the configured expected output")
+        detail = "; ".join(str(e) for e in getattr(probe, "errors", None) or [])
+        raise RuntimeError("Virtuoso Bridge probe did not return the configured expected output"
+                           + (f": {detail}" if detail else ""))
+    dialogs.remember(client)   # the CIW answers now: learn its PID for later checks
     windows = client.list_windows()
     if require_live_window and not windows:
         raise RuntimeError("Virtuoso Bridge reported no live windows")

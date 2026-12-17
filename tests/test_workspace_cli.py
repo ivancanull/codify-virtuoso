@@ -129,7 +129,7 @@ def test_fresh_and_next_attempt(tmp_path: Path) -> None:
 COMMANDS = {"ask load", "ask attach", "ask send", "ask pending", "ask highlight", "ask clear", "ask look", "ask fill", "ask extend", "ask chop", "ask vias", "ask stretch",
             "deck run", "deck read", "maestro run", "maestro create", "maestro apply-point",
             "maestro convert-history", "maestro read", "maestro sync-corners", "maestro sync-switch-view-list",
-            "maestro validate", "workspace init", "workspace check", "schematic create", "schematic validate", "schematic read",
+            "maestro validate", "workspace init", "workspace check", "workspace dialogs", "schematic create", "schematic validate", "schematic read",
             "schematic image", "netlist read", "view delete", "library refresh-readbacks", "library reconcile",
             "signoff run", "signoff check", "signoff calibre-view", "layout inventory", "spectre campaign",
             "emx load", "emx gds", "emx run", "pex run", "layout chain", "oa copy"}

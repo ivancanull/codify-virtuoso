@@ -38,6 +38,11 @@ def register(groups, common: argparse.ArgumentParser) -> None:
     check.add_argument("--offline", action="store_true", help="skip the Bridge probe")
     check.set_defaults(handler=_check, needs_workspace=False)
 
+    dialogs = verbs.add_parser("dialogs", parents=[common],
+                               help="read-only: is a dialog blocking Virtuoso? Names it; sends no SKILL, presses nothing")
+    dialogs.add_argument("--profile", help="Bridge profile (default: the library's profile)")
+    dialogs.set_defaults(handler=_dialogs, needs_workspace=False)
+
 
 def _init(args: argparse.Namespace, _parser):
     kwargs = dict(library=args.library, profile=args.profile, oa_root=args.oa_root, run_root=args.run_root,
@@ -78,6 +83,23 @@ def _check(args: argparse.Namespace, _parser):
             result["bridge"] = {"status": "failed", "error": f"{type(error).__name__}: {error}"}
             result["status"] = "blocked"
     return result, _code(result["status"])
+
+
+def _dialogs(args: argparse.Namespace, _parser):
+    """Inspect the CIW's X11 windows without sending SKILL, so it answers while the CIW is blocked."""
+    import os
+    from virtuoso_bridge import VirtuosoClient
+    from virtuoso_bridge.env import load_vb_env, set_runtime_env_file
+    from .. import dialogs
+
+    identity = load_workspace_identity(Workspace.locate(getattr(args, "workspace", None)))
+    profile = args.profile or identity.profile
+    os.environ["VB_PROFILE"] = profile
+    set_runtime_env_file(identity.env_file)
+    load_vb_env()
+    report = dialogs.inspect(VirtuosoClient.from_env(profile=profile))
+    code = {"clear": 0, "blocked": 2}.get(report.get("status"), 1)
+    return {"status": report.get("status"), "message": dialogs.describe(report), **report}, code
 
 
 def _probe_identity(config_path: Path) -> dict[str, object]:
