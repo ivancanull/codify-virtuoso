@@ -1,0 +1,15 @@
+# User-reviewed release boundary. Only whole directory mappings are allowed.
+[release]
+output = "packages/workspace-bootstrap"
+
+[[folder]]
+source = ".agents/skills/workspace/workspace-bootstrap"
+destination = ".agents/skills/workspace/workspace-bootstrap"
+
+[[folder]]
+source = "scripts/workspace"
+destination = "scripts/workspace"
+
+[[folder]]
+source = "src/workspace"
+destination = "src/workspace"

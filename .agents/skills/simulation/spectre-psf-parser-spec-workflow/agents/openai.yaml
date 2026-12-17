@@ -1,0 +1,4 @@
+interface:
+  display_name: "Spectre PSF Parser Specs"
+  short_description: "Author DC, AC, SP, and HB PSF extraction specs"
+  default_prompt: "Use $spectre-psf-parser-spec-workflow to author and run one provenance-bound Spectre PSF extraction spec."

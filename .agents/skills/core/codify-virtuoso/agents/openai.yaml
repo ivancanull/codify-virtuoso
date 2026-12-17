@@ -1,0 +1,4 @@
+interface:
+  display_name: "Codify Virtuoso"
+  short_description: "Codify and reconstruct Virtuoso projects"
+  default_prompt: "Use $codify-virtuoso to organize or reconstruct this Cadence Virtuoso project."

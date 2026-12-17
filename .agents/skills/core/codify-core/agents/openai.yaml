@@ -1,0 +1,4 @@
+interface:
+  display_name: "Codify Core"
+  short_description: "Apply shared Codify project and evidence policy"
+  default_prompt: "Use $codify-core to apply the shared Codify storage, provenance, and verification policy."

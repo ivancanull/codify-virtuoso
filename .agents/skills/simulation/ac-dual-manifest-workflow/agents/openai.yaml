@@ -1,0 +1,4 @@
+interface:
+  display_name: "AC-DUAL Manifest Workflow"
+  short_description: "Author AC-DUAL schematic and Maestro manifests"
+  default_prompt: "Use $ac-dual-manifest-workflow to author and validate independent AC-DUAL schematic and Maestro manifests."

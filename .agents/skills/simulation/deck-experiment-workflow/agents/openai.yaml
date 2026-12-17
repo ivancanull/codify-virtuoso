@@ -1,0 +1,4 @@
+interface:
+  display_name: "Deck Experiments"
+  short_description: "Edit one exported Spectre deck, run the case matrix, read and curate"
+  default_prompt: "Use $deck-experiment-workflow to run a deck-level Spectre experiment (corners, a variable sweep, an instance substitution) from one explicit exported deck and curate the results."

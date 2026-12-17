@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "manifest-level-metadata.schema.json",
+  "title": "Schematic manifest structural-level metadata",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["manifest_level"],
+  "properties": {
+    "manifest_level": {
+      "enum": ["netlist", "schematic"]
+    }
+  }
+}

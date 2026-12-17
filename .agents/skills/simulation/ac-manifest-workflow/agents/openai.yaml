@@ -1,0 +1,4 @@
+interface:
+  display_name: "AC Manifest Workflow"
+  short_description: "Author one-excitation AC transfer experiments"
+  default_prompt: "Use $ac-manifest-workflow to author and validate a manifest-owned AC transfer experiment."

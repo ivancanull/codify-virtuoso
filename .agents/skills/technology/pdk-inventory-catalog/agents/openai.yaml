@@ -1,0 +1,4 @@
+interface:
+  display_name: "PDK Inventory Catalog"
+  short_description: "Capture read-only PDK and device-interface records"
+  default_prompt: "Use $pdk-inventory-catalog to capture an explicit read-only PDK inventory and device catalog."

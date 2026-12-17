@@ -1,0 +1,4 @@
+interface:
+  display_name: "HB Manifest Workflow"
+  short_description: "Author single-tone harmonic-balance manifest experiments"
+  default_prompt: "Use $hb-manifest-workflow to author and validate a single-tone power-swept harmonic-balance Maestro manifest."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Workspace Bootstrap"
+  short_description: "Initialize and verify a Bridge-backed workspace"
+  default_prompt: "Use $workspace-bootstrap to initialize and verify a Bridge-backed design workspace."

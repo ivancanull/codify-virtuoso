@@ -1,0 +1,4 @@
+interface:
+  display_name: "Agentic Design Team"
+  short_description: "Tune a circuit in short rounds with an arbiter, strategist, proposer and judge instead of a black-box optimizer"
+  default_prompt: "Use $agentic-design-team to tune this design in rounds: confirm the envelope with me, reproduce the start, then run arbiter -> strategist -> proposer -> judge rounds on deck-level simulations."

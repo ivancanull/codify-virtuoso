@@ -1,0 +1,4 @@
+interface:
+  display_name: "SP Manifest Workflow"
+  short_description: "Author two-port S-parameter manifest experiments"
+  default_prompt: "Use $sp-manifest-workflow to author and validate a two-port S-parameter Maestro manifest."

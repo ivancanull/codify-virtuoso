@@ -1,0 +1,4 @@
+interface:
+  display_name: "Maestro Manifest Workflow"
+  short_description: "Manage manifest-owned Maestro experiments"
+  default_prompt: "Use $maestro-manifest-workflow to create, read back, export, or run a manifest-owned Maestro experiment."

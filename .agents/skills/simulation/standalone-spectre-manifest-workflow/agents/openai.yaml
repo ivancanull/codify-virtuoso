@@ -1,0 +1,4 @@
+interface:
+  display_name: "Standalone Spectre Manifests"
+  short_description: "Author saved-Maestro-derived Spectre campaign manifests"
+  default_prompt: "Use $standalone-spectre-manifest-workflow to author a standalone Spectre campaign and coordinate manifest."

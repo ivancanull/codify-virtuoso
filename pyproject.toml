@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "codify-virtuoso"
+version = "0.1.0"
+description = "Deterministic, manifest-owned Cadence Virtuoso schematic, Maestro, and Spectre workflows"
+readme = "README.md"
+# terminal_labels.py uses a PEP 701 f-string; 3.11 cannot parse this source.
+requires-python = ">=3.12"
+dependencies = [
+    "virtuoso-bridge>=0.8",
+]
+
+[project.scripts]
+codify = "codify_virtuoso.cli:main"
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+codify_virtuoso = ["cadence/*.il"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q"

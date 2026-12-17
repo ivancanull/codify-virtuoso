@@ -1,0 +1,4 @@
+interface:
+  display_name: "Release Package"
+  short_description: "Assemble a directory-scoped release package"
+  default_prompt: "Use $release-package to assemble a release package from explicit folder mappings."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "DC Manifest Workflow"
+  short_description: "Author manifest-owned DC operating-point experiments"
+  default_prompt: "Use $dc-manifest-workflow to author and validate a manifest-owned DC operating-point experiment."
